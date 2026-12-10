@@ -5,6 +5,7 @@
 .envrc
 .pre-commit-config.yaml
 target/
+build/
 output/
 .vscode/
 .venv/

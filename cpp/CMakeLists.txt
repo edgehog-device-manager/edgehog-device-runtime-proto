@@ -118,9 +118,9 @@ endif()
 message(STATUS "Proto files source directory: ${PROTO_FOLDER}")
 
 # Collect all .proto files
-file(GLOB_RECURSE proto_files "${PROTO_FOLDER}/edgehog/deviceruntime/containers/v1/*.proto")
+file(GLOB_RECURSE proto_files "${PROTO_FOLDER}/edgehog/deviceruntime/*.proto")
 if(NOT proto_files)
-    message(FATAL_ERROR "No .proto files found in ${PROTO_FOLDER}/edgehog/deviceruntime/containers/v1/")
+    message(FATAL_ERROR "No .proto files found")
 endif()
 
 set(_proto_generated_sources)
