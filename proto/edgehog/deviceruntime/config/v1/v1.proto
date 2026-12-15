@@ -16,6 +16,8 @@ service ConfigService {
   rpc Put(PutRequest) returns (PutResponse) {}
   // Deletes a configuration file.
   rpc Delete(DeleteRequest) returns (DeleteResponse) {}
+  // Reload the configuration and restart Edgehog.
+  rpc Reload(ReloadRequest) returns (ReloadResponse) {}
 }
 
 // List all the stored dynamic configs.
@@ -63,6 +65,12 @@ message DeleteRequest {
 
 // Response to the Delete request
 message DeleteResponse {}
+
+// Reload the configuration and restart Edgehog.
+message ReloadRequest {}
+
+// Response the configuration reload.
+message ReloadResponse {}
 
 // Configuration file for the device runtime.
 message Config {
