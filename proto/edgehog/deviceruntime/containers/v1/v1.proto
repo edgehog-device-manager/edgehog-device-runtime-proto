@@ -21,6 +21,8 @@ service ContainersService {
   rpc Stop(StopRequest) returns (google.protobuf.Empty) {}
   // Stream container statistics.
   rpc Stats(StatsRequest) returns (stream StatsResponse) {}
+  // Updates the global quota for all the containers
+  rpc PutGlobalQuota(PutGlobalQuotaRequest) returns (PutGlobalQuotaResponse) {}
 }
 
 // Request to list containers.
@@ -329,3 +331,14 @@ enum PortType {
   PORT_TYPE_UDP = 2;
   PORT_TYPE_SCTP = 3;
 }
+
+// Request to update the global resource quota for all the containers managed by Edgehog
+message PutGlobalQuotaRequest {
+  // Maximum CPU percentage of the host.
+  optional double max_cpu_percentage = 1;
+  // Maximum Memory percentage of the host.
+  optional double max_memory_percentage = 2;
+}
+
+// Response to the update of the global resource quota.
+message PutGlobalQuotaResponse {}
